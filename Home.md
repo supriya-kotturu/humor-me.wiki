@@ -1,1 +1,43 @@
-Welcome to the humor-me wiki!
+Concepts explored while building humor-me. Every page opens with **where the topic fits in the
+project and where it's used**, then explains it, then lists outside resources for going deeper.
+Pages are written as we build, so they also record what we learned and why we chose what we did.
+
+Transcript-pipeline concepts (PDF extraction, laugh labels, TextTiling, segmentation scoring)
+live in the [pipeline wiki](https://github.com/supriya-kotturu/humor-me/blob/main/pipeline/wiki/README.md).
+
+**Start with the [Glossary](Glossary)**: what a bit, a mode, a prior or regret means in this repo.
+
+## Reading order
+
+The pages follow the report's story: why LLM jokes fall short → how comedians build a set →
+how that maps to a learning problem → how we test it.
+
+| # | Page | Fits in | One-line summary |
+|---|---|---|---|
+| 1 | [LLM humor vs stand-up](LLM-humor-vs-stand-up) | Motivation, generator | Why "be funny" prompts give average jokes, and what's missing from them |
+| 2 | [Stand-up structure](Stand-up-structure) | Set planner, bit writer, director | Premise → setup/punch → tags → bits → sets → callbacks |
+| 3 | [Contextual bandits](Contextual-bandits) | Director (mode choice) | Explore vs exploit with context: ε-greedy, UCB/LinUCB, Thompson, regret |
+| 4 | [Simulated audience](Simulated-audience) | RL evaluation (M1) | A gym-style room that laughs 0–3, and what its first metrics showed |
+| 5 | [rJokes dataset](rJokes-dataset) | Sim priors, joke scorer | 400k scored Reddit jokes: what they can and can't tell us |
+| 6 | [Explorer HPC](Explorer-HPC) | Offline GPU jobs | Slurm, OOD and course-partition limits on Northeastern's cluster |
+| – | [Glossary](Glossary) | Everywhere | Shared vocabulary: comedy units, agent roles, learning and evaluation terms |
+
+```mermaid
+flowchart LR
+    A["1 · LLM humor<br/>falls short"] --> B["2 · comedians build<br/>bits and sets"]
+    B --> C["3 · picking the next bit's mode<br/>= contextual bandit"]
+    C --> D["4 · test it in a<br/>simulated room"]
+    E["5 · rJokes"] -->|priors| D
+    F["6 · Explorer"] -->|labels rJokes| E
+```
+
+## Adding a page
+
+New term in a PR → add it to the [Glossary](Glossary) in the same PR.
+
+**Published copy:** these pages are mirrored to the repo's
+[GitHub wiki](https://github.com/supriya-kotturu/humor-me/wiki) by `scripts/sync_wiki.py`
+after each merged wiki change. Edit here, never on the GitHub wiki (it gets overwritten).
+
+Template: `# Title` → `**Where it fits / Used in**` → concept sections → `## In this project`
+→ `## Further reading` (links checked to be live when added; say what each link is good for).
